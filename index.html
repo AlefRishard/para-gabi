@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Gabi ❤️</title>
+  <meta name="description" content="Uma pequena declaração feita especialmente para a Gabi." />
+  <meta property="og:title" content="Para Gabi ❤️" />
+  <meta property="og:description" content="Esse cara tem algo muito especial pra te dizer..." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alefrishard.github.io/para-gabi/" />
+  <meta property="og:image" content="https://alefrishard.github.io/para-gabi/foto.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0e050b;
+      --bg-2: #1f0a16;
+      --bg-3: #120713;
+      --card-bg: rgba(255, 255, 255, 0.055);
+      --card-border: rgba(255, 190, 210, 0.2);
+      --rose: #ff5c8a;
+      --rose-soft: #ffb3c6;
+      --gold: #f5d0a9;
+      --text-main: #fff5f8;
+      --text-muted: rgba(255, 230, 238, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 15%, #341125 0%, transparent 45%),
+                  radial-gradient(circle at 80% 85%, #2b0f26 0%, transparent 50%),
+                  linear-gradient(155deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Intro Cover */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(46, 14, 32, 0.96), rgba(14, 5, 11, 0.99));
+      backdrop-filter: blur(14px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      padding: 44px 30px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 180, 204, 0.24);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(255, 92, 138, 0.14);
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .heart-seal {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ff85a8, #d92662);
+      box-shadow: 0 10px 30px rgba(255, 92, 138, 0.45);
+      font-size: 32px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    .intro-label {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .intro-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .btn-open {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff5c8a, #d92662);
+      box-shadow: 0 10px 28px rgba(255, 92, 138, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(255, 92, 138, 0.55);
+    }
+
+    .btn-open:active {
+      transform: scale(0.98);
+    }
+
+    /* Main Content */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px 56px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: 38px 28px 42px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 92, 138, 0.14);
+      border: 1px solid rgba(255, 179, 198, 0.26);
+      color: var(--rose-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 20%, #ffc2d4 65%, #f5d0a9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Photo Section */
+    .photo-frame {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto 34px;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 179, 198, 0.35), rgba(255, 92, 138, 0.08), rgba(245, 208, 169, 0.28));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 35px rgba(255, 92, 138, 0.18);
+    }
+
+    .photo-inner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #140910;
+    }
+
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(1.08) saturate(1.1);
+      transition: transform 0.6s ease;
+    }
+
+    .photo-frame:hover .photo-inner img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 5, 11, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.85rem;
+      color: #ffe8ef;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      max-width: 240px;
+      color: var(--rose-soft);
+      opacity: 0.75;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 179, 198, 0.55), transparent);
+    }
+
+    /* Poem */
+    .poem {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.26rem, 3.2vw, 1.52rem);
+      line-height: 1.72;
+      text-align: center;
+      color: #fff6f9;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .stanza {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .card.visible .stanza {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.visible .stanza:nth-child(1) { transition-delay: 0.2s; }
+    .card.visible .stanza:nth-child(2) { transition-delay: 0.45s; }
+    .card.visible .stanza:nth-child(3) { transition-delay: 0.7s; }
+    .card.visible .stanza:nth-child(4) { transition-delay: 0.95s; }
+
+    .highlight {
+      color: var(--rose-soft);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .signature {
+      text-align: center;
+      margin-bottom: 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    /* Interactive Footer */
+    .actions {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-love {
+      appearance: none;
+      border: 1px solid rgba(255, 179, 198, 0.35);
+      cursor: pointer;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 92, 138, 0.85), rgba(201, 24, 74, 0.85));
+      box-shadow: 0 8px 24px rgba(255, 92, 138, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-love:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 92, 138, 0.48);
+    }
+
+    .btn-love:active {
+      transform: scale(0.96);
+    }
+
+    .secret-note {
+      min-height: 24px;
+      font-size: 0.92rem;
+      color: var(--rose-soft);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .secret-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 22px;
+      animation: burstUp 1.8s ease-out forwards;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes burstUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(var(--rot));
+      }
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 48px 46px 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="intro-overlay" id="intro">
+    <div class="envelope-card">
+      <div class="heart-seal">❤️</div>
+      <div class="intro-label">Mensagem Especial</div>
+      <h1 class="intro-title">Para a Gabi</h1>
+      <p class="intro-sub">
+        Alguém aqui preparou um cantinho na internet só pra te lembrar de uma coisa muito importante.
+      </p>
+      <button class="btn-open" id="openBtn">Abrir declaração ✨</button>
+    </div>
+  </div>
+
+  <main class="wrapper">
+    <article class="card" id="mainCard">
+      <header class="header">
+        <div class="tag">♥ Declaração Oficial ♥</div>
+        <h1 class="title">Esse Cara Ama a Gabi</h1>
+        <p class="subtitle">E quis deixar registrado em verso, foto e coração</p>
+      </header>
+
+      <figure class="photo-frame">
+        <div class="photo-inner">
+          <img src="./foto.jpg" alt="Foto do cara apaixonado pela Gabi" />
+          <figcaption class="photo-caption">
+            O cara completamente apaixonado pela Gabi ❤️
+          </figcaption>
+        </div>
+      </figure>
+
+      <div class="divider">♥</div>
+
+      <section class="poem" aria-label="Poema para Gabi">
+        <p class="stanza">
+          Olha bem pra esse cara aqui na tela,<br />
+          De fone no ouvido, fingindo distração,<br />
+          Mas a verdade que o olhar já te revela<br />
+          É que só tem <span class="highlight">um nome</span> no seu coração.
+        </p>
+
+        <p class="stanza">
+          No meio da rotina, entre luzes e silêncio,<br />
+          Quando o dia pesa e o mundo faz barulho,<br />
+          É no teu jeito que ele encontra o seu alento,<br />
+          É de <span class="highlight">te amar</span> que ele sente mais orgulho.
+        </p>
+
+        <p class="stanza">
+          Se perguntarem no que ele anda pensando,<br />
+          A resposta é simples, nem precisa traduzir:<br />
+          Ele passa os dias te admirando,<br />
+          Sonhando com o teu jeito de sorrir.
+        </p>
+
+        <p class="stanza">
+          <span class="highlight">Gabi</span>, que esse link fique de lembrança<br />
+          De um amor bonito, inteiro e de verdade:<br />
+          <span class="highlight">Esse cara te ama</span> sem medida e sem mudança —<br />
+          Hoje, amanhã e pra toda a eternidade.
+        </p>
+      </section>
+
+      <div class="signature">Com todo o amor do mundo, para você, Gabi. ✨</div>
+
+      <div class="actions">
+        <button class="btn-love" id="loveBtn">Mandar um coração de volta ❤️</button>
+        <div class="secret-note" id="secretNote"></div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // Soft floating background particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(45, Math.floor(window.innerWidth / 25));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        speedY: Math.random() * 0.35 + 0.15,
+        drift: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.y -= p.speedY;
+        p.x += p.drift;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 179, 198, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    initParticles();
+    animate();
+    window.addEventListener('resize', () => {
+      resize();
+      initParticles();
+    });
+
+    // Heart burst helper
+    function burstHearts(x, y, count = 14) {
+      const icons = ['❤️', '💖', '✨', '💕', '🌹'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-burst';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 70 + Math.random() * 120;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 80}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    }
+
+    // Open envelope interaction
+    const intro = document.getElementById('intro');
+    const openBtn = document.getElementById('openBtn');
+    const mainCard = document.getElementById('mainCard');
+
+    openBtn.addEventListener('click', (e) => {
+      burstHearts(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18);
+      intro.classList.add('hidden');
+      setTimeout(() => {
+        mainCard.classList.add('visible');
+      }, 220);
+    });
+
+    // Love button interaction
+    const loveBtn = document.getElementById('loveBtn');
+    const secretNote = document.getElementById('secretNote');
+    const notes = [
+      'Coração recebido! Ele já está sorrindo só de pensar em você ❤️',
+      'Mais um coração? Assim esse cara se apaixona ainda mais! 💖',
+      'Gabi, você é a pessoa favorita dele no mundo inteiro ✨',
+      'Amor infinito confirmado com sucesso 💕'
+    ];
+    let clicks = 0;
+
+    loveBtn.addEventListener('click', (e) => {
+      burstHearts(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 16);
+      secretNote.textContent = notes[clicks % notes.length];
+      secretNote.classList.add('show');
+      clicks++;
+    });
+  </script>
+</body>
+</html>
